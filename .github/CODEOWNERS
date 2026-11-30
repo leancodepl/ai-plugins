@@ -1,0 +1,5 @@
+# Code owners are requested for review on every PR that touches a matching path.
+# The last matching pattern wins, so keep the catch-all rule first and add any
+# path-specific rules below it.
+
+* @wzslr321
