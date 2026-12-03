@@ -1,6 +1,6 @@
 ---
 name: flutter-localization-usage
-description: Explain what the `flutter-localization` plugin does and how to use it. Use when the user invokes `/flutter-localization-usage`, asks what this plugin covers, or needs help with translations, ARB files, `l10n(context)`, or POEditor sync.
+description: Explain what the `flutter-localization` plugin does and how to use it. Use when the user invokes `/flutter-localization-usage`, asks what this plugin covers, or needs help with translations, ARB files, reading translations in widgets (`context.l10n` or `l10n(context)`), or POEditor sync.
 ---
 
 # Localization Usage
@@ -16,7 +16,7 @@ description: Explain what the `flutter-localization` plugin does and how to use 
 ## What this plugin does
 
 - Covers ARB-based translation conventions for LeanCode Flutter projects.
-- Explains `l10n(context)` usage in widgets and the POEditor plus `poe2arb` sync flow (`poe2arb poe` to pull, `poe2arb upload` to push).
+- Explains reading translations in widgets through the project's existing accessor (`context.l10n` or `l10n(context)`) and the POEditor plus `poe2arb` sync flow (`poe2arb poe` to pull, `poe2arb upload` to push).
 - Keeps localization boundaries aligned with LeanCode rules.
 
 ## How to use it
@@ -29,11 +29,11 @@ description: Explain what the `flutter-localization` plugin does and how to use 
 ## Example requests
 
 - "Add translations for the new booking status labels."
-- "Review this app's localization usage and `l10n(context)` usage."
+- "Review how this app's widgets read translations."
 - "Walk me through the `poe2arb` sync flow."
 - "Push my ARB changes to POEditor with `poe2arb upload`."
 
 ## Reach for these assets
 
-- `references/localization.md` - localization conventions and boundaries.
+- `references/localization.md` - localization conventions and boundaries, including how to find and use the project's translation accessor.
 - `skills/poe2arb-workflow/SKILL.md` - operational sync workflow.

@@ -76,10 +76,10 @@ See [Discover and install plugins](https://code.claude.com/docs/en/discover-plug
 | Plugin | Covers |
 | ------ | ------ |
 | [`flutter-leancode-architecture`](plugins/flutter-leancode-architecture/) | Project structure, error handling and logging; architecture review and feature scaffolding |
-| [`flutter-di`](plugins/flutter-di/) | `provider`-based dependency injection, page-root providers, `GlobalProviders`, async initialization |
+| [`flutter-di`](plugins/flutter-di/) | Dependency injection that follows the project's mechanism: Lean DI (`Deps`, `DepsProvider`, `BlocDependency`) or `provider` (page-root providers, `GlobalProviders`); async initialization |
 | [`flutter-navigation`](plugins/flutter-navigation/) | `auto_route` and `go_router`: typed routes, guards, route trees, deep links |
 | [`flutter-analytics`](plugins/flutter-analytics/) | Analytics IDs and page and tap tracking; scaffolds IDs and reviews coverage |
-| [`flutter-localization`](plugins/flutter-localization/) | ARB files, POEditor, `poe2arb` and `l10n(context)` |
+| [`flutter-localization`](plugins/flutter-localization/) | ARB files, POEditor, `poe2arb`, and reading translations through the project's `context.l10n` or `l10n(context)` |
 
 ### State and data
 

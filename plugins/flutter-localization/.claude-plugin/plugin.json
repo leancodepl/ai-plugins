@@ -2,8 +2,8 @@
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
   "name": "flutter-localization",
   "displayName": "Flutter Localization",
-  "description": "LeanCode Flutter localization guidance for ARB, POEditor, and l10n(context) workflows.",
-  "version": "0.2.0",
+  "description": "LeanCode Flutter localization guidance for ARB and POEditor workflows, reading translations through the project's accessor (context.l10n or l10n(context)).",
+  "version": "0.3.0",
   "author": {
     "name": "LeanCode"
   },

@@ -12,7 +12,7 @@ Keep the localization workflow aligned with the shared localization rules.
 - Keep translations in package-specific `app_<language_code>.arb` files.
 - Never hardcode translations.
 - Use translations only in the presentation layer, inside widgets.
-- Access translations as `final s = l10n(context);`
+- Access translations through the accessor the package already defines: `final s = context.l10n;` for a `BuildContext` getter, `final s = l10n(context);` for a top-level helper. Do not add a second one. See "Accessing translations" in `../flutter-localization-usage/references/localization.md`.
 - If other layers need localized text, map message models to localized values in the presentation layer.
 
 ## Commands
