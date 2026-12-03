@@ -2,8 +2,8 @@
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
   "name": "flutter-di",
   "displayName": "Flutter DI",
-  "description": "LeanCode Flutter dependency injection guidance using the provider package (page-scoped and global providers, AsyncLoader).",
-  "version": "0.1.0",
+  "description": "LeanCode Flutter dependency injection guidance that follows the project's mechanism: Lean DI (Deps, DepsProvider, BlocDependency) or the provider package (page-scoped and global providers).",
+  "version": "0.2.0",
   "author": {
     "name": "LeanCode"
   },
@@ -13,6 +13,7 @@
     "flutter",
     "dependency-injection",
     "provider",
+    "lean-di",
     "global-providers",
     "architecture"
   ],

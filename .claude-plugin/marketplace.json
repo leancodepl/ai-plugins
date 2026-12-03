@@ -21,7 +21,7 @@
     {
       "name": "flutter-localization",
       "source": "./plugins/flutter-localization",
-      "description": "LeanCode Flutter localization guidance for ARB, POEditor, and l10n(context) workflows.",
+      "description": "LeanCode Flutter localization guidance for ARB and POEditor workflows, reading translations through the project's accessor (context.l10n or l10n(context)).",
       "skills": [
         "./skills/flutter-localization-usage",
         "./skills/poe2arb-workflow"
@@ -40,7 +40,7 @@
     {
       "name": "flutter-di",
       "source": "./plugins/flutter-di",
-      "description": "LeanCode Flutter dependency injection guidance using the provider package (page-scoped and global providers, AsyncLoader).",
+      "description": "LeanCode Flutter dependency injection guidance that follows the project's mechanism: Lean DI (Deps, DepsProvider, BlocDependency) or the provider package (page-scoped and global providers).",
       "skills": [
         "./skills/flutter-di-usage"
       ]
