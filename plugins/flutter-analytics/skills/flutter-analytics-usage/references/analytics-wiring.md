@@ -14,11 +14,17 @@ How the IDs from `<feature_name>_ids.dart` reach an analytics backend. The conve
 
 The events and interfaces come from [`leancode_analytics_base`](https://pub.dev/packages/leancode_analytics_base): `LeanAnalytics`, `AnalyticsEvent`, `TapAnalyticsEvent` and `LeanAnalyticsRoute`. The backend is a separate package, for example [`leancode_analytics_firebase`](https://pub.dev/packages/leancode_analytics_firebase) or [`leancode_analytics_posthog`](https://pub.dev/packages/leancode_analytics_posthog).
 
-Provide one `LeanAnalytics` instance app-wide, typed as the base interface:
+Register one `LeanAnalytics` instance app-wide, typed as the base interface, through the project's DI mechanism, next to its other app-wide dependencies. The `flutter-di` plugin's `references/dependency-injection.md` tells Lean DI and `provider` apart:
 
 ```dart
+// Lean DI, in Deps.global
+Dependency<LeanAnalytics>((deps, _) => FirebaseLeanAnalytics()),
+
+// provider
 Provider<LeanAnalytics>(create: (context) => FirebaseLeanAnalytics()),
 ```
+
+Widgets read it without listening: `context.get<LeanAnalytics>()` with Lean DI, `context.read<LeanAnalytics>()` with `provider`. The examples below use Lean DI.
 
 ## The `AnalyticsId` class
 
@@ -60,7 +66,7 @@ class AppButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return FilledButton(
       onPressed: () {
-        context.read<LeanAnalytics>().register(
+        context.get<LeanAnalytics>().register(
           TapAnalyticsEvent(
             key: analyticsId.toKey(),
             label: label,
@@ -75,12 +81,12 @@ class AppButton extends StatelessWidget {
 }
 ```
 
-Feature code then reads:
+Feature code then reads, with the label from the package's translation accessor (`context.l10n` or `l10n(context)`, see the `flutter-localization` plugin):
 
 ```dart
 AppButton(
   analyticsId: BookingAnalyticsId.confirmButton,
-  label: l10n(context).booking_confirm,
+  label: context.l10n.booking_confirm,
   onPressed: cubit.confirm,
 )
 ```
@@ -89,6 +95,6 @@ Wrap every tappable widget the design system offers, such as buttons, cards and 
 
 ## Page views
 
-Page views are tracked through navigation, not inside page widgets. Make the app's route type implement `LeanAnalyticsRoute` and return the page ID as `id`. Then add `context.read<LeanAnalytics>().navigatorObservers` to the router's navigator observers. With `auto_route`, a custom route builder does this in one place; with `go_router`, pass the observers to `GoRouter(observers: ...)`.
+Page views are tracked through navigation, not inside page widgets. Make the app's route type implement `LeanAnalyticsRoute` and return the page ID as `id`. Then add the `navigatorObservers` of the app's `LeanAnalytics` instance to the router's navigator observers. With `auto_route`, a custom route builder does this in one place; with `go_router`, pass the observers to `GoRouter(observers: ...)`.
 
 A page is covered when its route reports the page ID from the feature's IDs class. A page widget has nothing to wrap.

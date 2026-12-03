@@ -3,7 +3,7 @@
   "name": "flutter-bloc",
   "displayName": "Flutter BLoC",
   "description": "LeanCode Flutter BLoC guidance for state management, cubit patterns, and presentation side effects.",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "author": {
     "name": "LeanCode"
   },
